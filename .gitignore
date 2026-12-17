@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+
+# Build outputs (large, regenerable)
+release/
+release_build/
+dist/
+out/
+*.blockmap
+
+# Packaging temp
+win-unpacked/
+*.tmp
+
+# Screenshots / QA artifacts
+screenshot.png
+.qa/
+
+# Logs & OS files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor / IDE
+.vscode/
+.idea/

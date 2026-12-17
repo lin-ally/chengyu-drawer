@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>成语抽签器</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- 顶部栏 -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-seal">成<br />语</div>
+        <div class="brand-text">
+          <h1>成语抽签器</h1>
+          <p>成语积累 · 言语备考 · 每日打卡</p>
+        </div>
+      </div>
+      <div class="top-stats">
+        <div class="stat"><span class="stat-num" id="statToday">0</span><span class="stat-label">今日打卡</span></div>
+        <div class="stat"><span class="stat-num" id="statStreak">0</span><span class="stat-label">连续天数</span></div>
+        <div class="stat"><span class="stat-num" id="statTotal">0</span><span class="stat-label">累计抽取</span></div>
+      </div>
+      <div class="top-actions">
+        <button class="icon-btn" id="soundBtn" title="音效开关" aria-label="音效开关">♪</button>
+        <button class="icon-btn" id="aboutBtn" title="关于" aria-label="关于">?</button>
+      </div>
+    </header>
+
+    <div class="body">
+      <!-- 主区域 -->
+      <main class="main">
+        <!-- 分类筛选 -->
+        <div class="filter-bar">
+          <span class="filter-label">分类：</span>
+          <div class="chips" id="categoryChips"></div>
+        </div>
+        <div class="filter-bar sentiment-bar">
+          <span class="filter-label">感情色彩：</span>
+          <div class="chips" id="sentimentChips"></div>
+        </div>
+
+        <!-- 抽签舞台 -->
+        <section class="stage">
+          <div class="stage-deco stage-deco-left">墨</div>
+          <div class="stage-deco stage-deco-right">韵</div>
+
+          <div class="draw-zone">
+            <div class="sign-tube" aria-hidden="true">
+              <div class="tube-body">
+                <div class="tube-sticks"><i></i><i></i><i></i><i></i><i></i></div>
+              </div>
+              <div class="tube-rim"></div>
+            </div>
+
+            <div class="draw-card" id="drawCard">
+              <div class="draw-card-inner">
+                <div class="draw-placeholder" id="drawPlaceholder">点击抽取<br /><span>一个成语签</span></div>
+                <div class="draw-result" id="drawResult" style="display:none">
+                  <div class="draw-word" id="drawWord"></div>
+                  <div class="draw-pinyin" id="drawPinyin"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <button class="draw-btn" id="drawBtn">
+            <span class="draw-btn-text">抽 签</span>
+            <span class="draw-btn-sub">空格键亦可抽取</span>
+          </button>
+        </section>
+
+        <!-- 详情卡片 -->
+        <section class="detail-card" id="detailCard">
+          <div class="detail-empty" id="detailEmpty">抽出一签，这里会展示成语的读音、释义与例句</div>
+          <div class="detail-content" id="detailContent" style="display:none">
+            <div class="detail-head">
+              <div class="detail-title">
+                <div class="detail-title-row">
+                  <h2 id="detailWord"></h2>
+                  <span class="sentiment-badge" id="sentimentBadge"></span>
+                </div>
+                <div class="detail-pinyin-row">
+                  <span class="detail-pinyin" id="detailPinyin"></span>
+                  <button class="speak-btn" id="speakBtn" title="朗读成语">🔊 朗读</button>
+                </div>
+              </div>
+              <div class="detail-tags" id="detailTags"></div>
+              <button class="fav-btn" id="favBtn" title="收藏">☆</button>
+            </div>
+
+            <div class="detail-section focus-section" id="focusWrap">
+              <div class="section-label focus-label">侧 重 点</div>
+              <p class="focus-text" id="detailFocus"></p>
+            </div>
+
+            <div class="detail-section">
+              <div class="section-label">释 义</div>
+              <p class="meaning-text" id="detailMeaning"></p>
+            </div>
+
+            <div class="detail-section">
+              <div class="section-label">例 句</div>
+              <p class="example-text" id="detailExample"></p>
+            </div>
+
+            <div class="detail-meta">
+              <div class="meta-item" id="sourceWrap"><span class="meta-key">出处</span><span class="meta-val" id="detailSource"></span></div>
+              <div class="meta-item" id="synWrap"><span class="meta-key">近义</span><span class="meta-val" id="detailSyn"></span></div>
+              <div class="meta-item" id="antWrap"><span class="meta-key">反义</span><span class="meta-val" id="detailAnt"></span></div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- 侧栏 -->
+      <aside class="sidebar">
+        <div class="tabs">
+          <button class="tab active" data-tab="checkin">打卡</button>
+          <button class="tab" data-tab="history">历史</button>
+          <button class="tab" data-tab="favorites">收藏</button>
+        </div>
+
+        <!-- 打卡面板 -->
+        <div class="tab-panel active" id="panel-checkin">
+          <div class="checkin-summary">
+            <div class="checkin-big" id="checkinStreak">0</div>
+            <div class="checkin-big-label">连续打卡天数</div>
+            <p class="checkin-tip" id="checkinTip">抽一签，开启今天的学习吧</p>
+          </div>
+          <div class="calendar-title">近 5 周打卡</div>
+          <div class="calendar" id="calendar"></div>
+          <div class="calendar-legend">
+            <span><i class="dot dot-0"></i>未打卡</span>
+            <span><i class="dot dot-1"></i>1-3 签</span>
+            <span><i class="dot dot-2"></i>4-9 签</span>
+            <span><i class="dot dot-3"></i>10+ 签</span>
+          </div>
+          <button class="export-btn" id="exportBtn">导出打卡记录</button>
+        </div>
+
+        <!-- 历史面板 -->
+        <div class="tab-panel" id="panel-history">
+          <div class="panel-head">
+            <span>最近抽取</span>
+            <button class="clear-btn" id="clearHistoryBtn">清空</button>
+          </div>
+          <div class="record-list" id="historyList"></div>
+        </div>
+
+        <!-- 收藏面板 -->
+        <div class="tab-panel" id="panel-favorites">
+          <div class="panel-head">
+            <span>我的收藏</span>
+            <span class="fav-count" id="favCount">0</span>
+          </div>
+          <div class="record-list" id="favoritesList"></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- 关于弹窗 -->
+  <div class="modal" id="aboutModal" style="display:none">
+    <div class="modal-box">
+      <div class="modal-seal">成语</div>
+      <h2>成语抽签器</h2>
+      <p class="modal-version" id="modalVersion">v1.0.0</p>
+      <p>面向成语积累与言语备考的桌面抽签工具。随机抽取成语，同步展示读音、释义、例句与侧重点辨析，标注感情色彩并支持按色彩筛选，支持朗读、收藏与打卡，适合日常积累、课堂小游戏与碎片化学习。</p>
+      <p class="modal-hint">快捷键：<b>空格</b> 抽签 · <b>L</b> 朗读 · <b>F</b> 收藏</p>
+      <button class="modal-close" id="modalClose">知道了</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>

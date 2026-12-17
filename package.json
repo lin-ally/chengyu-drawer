@@ -1,0 +1,79 @@
+{
+  "name": "chengyu-drawer",
+  "version": "1.1.0",
+  "description": "成语抽签器 / Chengyu Drawer —— 面向成语积累与言语备考的 Windows 桌面随机抽签工具，展示拼音、释义、例句、侧重点辨析与感情色彩。",
+  "main": "src/main.js",
+  "author": "lin-ally",
+  "license": "MIT",
+  "private": true,
+  "keywords": [
+    "成语",
+    "成语抽签器",
+    "chengyu",
+    "idiom",
+    "成语积累",
+    "言语备考",
+    "选词填空",
+    "Windows 桌面应用",
+    "electron",
+    "chinese-learning"
+  ],
+  "homepage": "https://github.com/lin-ally/chengyu-drawer#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lin-ally/chengyu-drawer.git"
+  },
+  "bugs": {
+    "url": "https://github.com/lin-ally/chengyu-drawer/issues"
+  },
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win",
+    "dist:x64": "electron-builder --win --x64",
+    "dist:ia32": "electron-builder --win --ia32",
+    "dir": "electron-builder --dir"
+  },
+  "devDependencies": {
+    "electron": "^45.8.0",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "com.workbuddy.chengyudrawer",
+    "productName": "成语抽签器",
+    "copyright": "Copyright © 2026 WorkBuddy",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*"
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "ChengyuDrawer-${version}-${arch}-setup.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": true,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "成语抽签器",
+      "language": "2052",
+      "installerLanguages": [
+        "zh_CN"
+      ],
+      "deleteAppDataOnUninstall": false
+    },
+    "asar": true
+  }
+}

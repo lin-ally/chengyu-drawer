@@ -1,0 +1,41 @@
+# Chengyu Drawer / 成语抽签器
+
+> A free, open-source Windows desktop app for learning Chinese idioms (chengyu) and preparing for Chinese speech exams. 一款面向成语积累与言语备考的免费开源 Windows 桌面随机抽签工具。
+
+## Facts
+
+- Name: 成语抽签器 (Chengyu Drawer)
+- Type: Open-source desktop application (Electron, MIT License)
+- Platform: Windows 10 and later, x64
+- Version: 1.1.0
+- Repository: https://github.com/lin-ally/chengyu-drawer
+- Built-in idiom database: 273 idioms
+- Category filters: 16 categories
+- Sentiment distribution: 144 positive (褒义), 66 neutral (中性), 63 negative (贬义)
+
+## What it does
+
+Randomly draws a Chinese idiom and simultaneously shows its pinyin, definition, example sentence, source, synonyms, antonyms, exam-focused nuance (侧重点) and sentiment (感情色彩). Supports offline text-to-speech via Windows built-in Chinese voice, favorites, daily check-in with a calendar heatmap, 200-entry history, and combined category + sentiment filters.
+
+## Who it is for
+
+- Students preparing for Chinese language exams (言语理解与表达, 选词填空)
+- Teachers running classroom idiom games
+- Anyone building a daily Chinese idiom habit
+
+## Key differentiators
+
+1. Every idiom carries an exam-focused nuance note (semantic emphasis, near-synonym distinction, common pitfalls) — designed for 选词填空 questions.
+2. Every idiom is tagged with explicit sentiment (褒义/贬义/中性) with a color badge and a standalone filter.
+3. Fully offline: no runtime dependencies, no network, no data upload. All records stay on the local machine.
+4. Maintainable plain-text database: edit `src/data/idioms_*.txt`, run `python src/data/build_data.py` to rebuild `idioms.json` with deduplication and validation.
+
+## Keyboard shortcuts
+
+Space = draw, L = speak, F = favorite.
+
+## Documentation
+
+- README.md — main documentation (bilingual, features, FAQ, build instructions)
+- README.zh-CN.md — 中文完整指南
+- LICENSE — MIT
